@@ -97,7 +97,7 @@ function Install-Kit([string]$Cache) {
         Name = "NuGet WDK $($spec.packages[0].version), SDK $($spec.packages[2].version)"
         KmInc = @("$wdk\Include\$v\km", "$wdk\Include\$v\km\crt", "$wdk\Include\$v\shared", "$sdk\Include\$v\shared")
         UmInc = @("$sdk\Include\$v\um", "$wdk\Include\$v\um", "$sdk\Include\$v\shared", "$wdk\Include\$v\shared", "$sdk\Include\$v\ucrt")
-        Km = "$wdk\Include\$v\km"; Shared = "$wdk\Include\$v\shared"
+        Km = "$wdk\Include\$v\km"; Shared = "$wdk\Include\$v\shared"; SdkShared = "$sdk\Include\$v\shared"
         KmLib = "$wdk\Lib\$v\km\arm64"; UmLib = @("$sdka\um\arm64", "$sdka\ucrt\arm64")
         WdfInc = "$wdk\Include\wdf\kmdf"; WdfLib = "$wdk\Lib\wdf\kmdf\arm64"
         Tools = @("$wdkx\bin\$v\x64", "$wdkx\bin\$v\x86", "$wdkx\tools\$v\x64")
@@ -111,7 +111,7 @@ function Use-Ewdk {
         Name = "EWDK $v"
         KmInc = @("$c\Include\$v\km", "$c\Include\$v\km\crt", "$c\Include\$v\shared")
         UmInc = @("$c\Include\$v\um", "$c\Include\$v\shared", "$c\Include\$v\ucrt")
-        Km = "$c\Include\$v\km"; Shared = "$c\Include\$v\shared"
+        Km = "$c\Include\$v\km"; Shared = "$c\Include\$v\shared"; SdkShared = "$c\Include\$v\shared"
         KmLib = "$c\Lib\$v\km\arm64"; UmLib = @("$c\Lib\$v\um\arm64", "$c\Lib\$v\ucrt\arm64")
         WdfInc = "$c\Include\wdf\kmdf"; WdfLib = "$c\Lib\wdf\kmdf\arm64"
         Tools = @("$c\bin\$v\x64", "$c\bin\$v\x86", "$c\Tools\$v\x64")
@@ -131,8 +131,9 @@ function Use-Compiler {
     if (-not (Get-Command armasm64.exe -ErrorAction SilentlyContinue)) { throw 'vcvarsall.bat x64_arm64 gave no ARM64 compiler' }
 }
 
+# {sdk} is the package that has the shared headers of the network class extensions: the SDK, which an EWDK has in one tree with the WDK.
 function Expand-KitPath([string]$Text, $K) {
-    return $Text.Replace('{km}', $K.Km).Replace('{shared}', $K.Shared).Replace('{kmlib}', $K.KmLib)
+    return $Text.Replace('{km}', $K.Km).Replace('{sdk}', $K.SdkShared).Replace('{kmlib}', $K.KmLib)
 }
 
 function Build-Driver($D, [string]$DriverDir, [string]$OutDir, $K) {
