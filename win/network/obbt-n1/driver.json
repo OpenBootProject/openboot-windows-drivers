@@ -1,0 +1,47 @@
+{
+  "name": "obbt",
+  "version": "1.1.1.0",
+  "kmdf": "1.33",
+  "inf": "@driver/obbt.inf",
+  "defines": [
+    "OBBT_KERNEL",
+    "POOL_NX_OPTIN=1",
+    "NTDDI_VERSION=0x0A00000C",
+    "_WIN32_WINNT=0x0A00"
+  ],
+  "includes": [
+    "win/network/obbt-n1",
+    "@driver/core",
+    "@driver/kmdf"
+  ],
+  "sources": [
+    {
+      "flags": [
+        "/W4",
+        "/WX",
+        "/wd4324"
+      ],
+      "files": [
+        "@driver/kmdf/obbt_fdo.c",
+        "@driver/kmdf/obbt_pdo.c",
+        "@driver/kmdf/obbt_scoif.c",
+        "@driver/core/obbt_acipc.c",
+        "@driver/core/obbt_hci.c",
+        "@driver/core/obbt_dsd.c",
+        "@driver/core/obbt_audio.c",
+        "@driver/core/obbt_sco.c"
+      ]
+    }
+  ],
+  "libs": [
+    "ntoskrnl.lib",
+    "hal.lib",
+    "wdmsec.lib",
+    "ksecdd.lib",
+    "ntstrsafe.lib",
+    "wdfldr.lib",
+    "wdfdriverentry.lib",
+    "libcntpr.lib",
+    "BufferOverflowFastFailK.lib"
+  ]
+}

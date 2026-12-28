@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: OpenBoot Windows drivers
+Source: https://github.com/OpenBootProject/openboot-windows-drivers
+
+Files: *
+Copyright: 2026 Sasha Kot
+License: GPL-2.0-or-later

@@ -1,0 +1,35 @@
+{
+  "name": "obusbc",
+  "version": "1.0.0.0",
+  "kmdf": "1.33",
+  "inf": "@driver/obusbc.inf",
+  "defines": [
+    "OBUSBC_KERNEL"
+  ],
+  "includes": [
+    "@driver/core"
+  ],
+  "sources": [
+    {
+      "flags": [
+        "/W4",
+        "/WX",
+        "/wd4324"
+      ],
+      "files": [
+        "@driver/kmdf/obusbc_drv.c",
+        "@driver/core/obusbc_atc.c",
+        "@driver/core/obusbc_dwc3.c",
+        "@driver/core/obusbc_seq.c"
+      ]
+    }
+  ],
+  "libs": [
+    "ntoskrnl.lib",
+    "hal.lib",
+    "wdmsec.lib",
+    "wdfldr.lib",
+    "wdfdriverentry.lib",
+    "BufferOverflowFastFailK.lib"
+  ]
+}

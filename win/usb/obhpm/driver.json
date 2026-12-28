@@ -1,0 +1,35 @@
+{
+  "name": "obhpm",
+  "version": "1.0.0.0",
+  "kmdf": "1.33",
+  "inf": "@driver/obhpm.inf",
+  "includes": [
+    "win/usb/obtb/kmdf/shim",
+    "win/usb/obhpm/core",
+    "win/usb/obatc/core",
+    "win/usb/obtb/core",
+    "win/usb/obhpm/kmdf",
+    "@openboot/openboot/src/tbcore",
+    "@openboot/openboot/src/soc/t6050"
+  ],
+  "sources": [
+    {
+      "flags": [
+        "/W4",
+        "/WX",
+        "/wd4324"
+      ],
+      "files": [
+        "@driver/kmdf/obhpm_drv.c"
+      ]
+    }
+  ],
+  "libs": [
+    "ntoskrnl.lib",
+    "hal.lib",
+    "wdmsec.lib",
+    "wdfldr.lib",
+    "wdfdriverentry.lib",
+    "BufferOverflowFastFailK.lib"
+  ]
+}

@@ -1,0 +1,6 @@
+The OpenBoot Windows drivers are licensed under the GNU General Public License,
+version 2 or (at your option) any later version (SPDX: GPL-2.0-or-later).
+Copyright (c) 2026 Sasha Kot and contributors.
+The full text of the GNU General Public License, version 2, is in the file COPYING.
+
+deps/openboot is a submodule with its own license file.

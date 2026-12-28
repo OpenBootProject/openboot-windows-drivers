@@ -1,0 +1,3 @@
+[submodule "deps/openboot"]
+	path = deps/openboot
+	url = https://github.com/OpenBootProject/OpenBoot.git

@@ -1,0 +1,66 @@
+# Unsigned driver packages and the host tests. No signing key is used here.
+name: build
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      openboot:
+        description: OpenBoot branch or commit to build against instead of the pinned one
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: true
+      - name: Rules for the tracked files
+        run: tools/check-tree.sh
+      - name: Other OpenBoot sources
+        if: inputs.openboot != ''
+        env:
+          REF: ${{ inputs.openboot }}
+        run: git -C deps/openboot fetch --depth 1 origin "$REF" && git -C deps/openboot checkout -q FETCH_HEAD
+      - name: Tools
+        run: sudo apt-get update -q && sudo apt-get install -q -y clang lld python3-cryptography
+      - name: Host tests
+        run: tests/run.sh
+
+  packages:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: true
+      - name: Other OpenBoot sources
+        if: inputs.openboot != ''
+        shell: bash
+        env:
+          REF: ${{ inputs.openboot }}
+        run: git -C deps/openboot fetch --depth 1 origin "$REF" && git -C deps/openboot checkout -q FETCH_HEAD
+      - name: Driver packages
+        shell: pwsh
+        run: tools/build.ps1 -KitCache "$env:RUNNER_TEMP/kit"
+      - name: Variants
+        shell: pwsh
+        run: |
+          tools/build.ps1 obansn -Variant readonly -Out "$env:RUNNER_TEMP/variants/a" -KitCache "$env:RUNNER_TEMP/kit"
+          tools/build.ps1 obhid -Variant debug -Out "$env:RUNNER_TEMP/variants/b" -KitCache "$env:RUNNER_TEMP/kit"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: openboot-windows-drivers-unsigned
+          path: out
+          if-no-files-found: error
+          retention-days: 30

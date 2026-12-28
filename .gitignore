@@ -1,0 +1,6 @@
+out/
+build/
+__pycache__/
+*.pfx
+*.pem
+*.key

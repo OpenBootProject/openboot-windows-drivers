@@ -1,0 +1,108 @@
+{
+  "name": "obhid",
+  "version": "0.1.0.0",
+  "kmdf": "1.15",
+  "inf": "@driver/obhid.inf",
+  "flags": [
+    "/O2",
+    "/Gz",
+    "/std:c11"
+  ],
+  "defines": [
+    "ARM64",
+    "_WIN64",
+    "NTDDI_VERSION=0x0A00000E",
+    "_WIN32_WINNT=0x0A00",
+    "WINVER=0x0A00",
+    "WINNT=1"
+  ],
+  "includes": [
+    "@driver/core",
+    "@driver/kmdf",
+    "@openboot/shared/obhid"
+  ],
+  "sources": [
+    {
+      "flags": [
+        "/W4",
+        "/WX",
+        "/wd4324"
+      ],
+      "files": [
+        "@driver/kmdf/obhid_drv.c",
+        "@driver/kmdf/obhid_hid.c",
+        "@driver/kmdf/obhid_hvc.c",
+        "@driver/core/obhid_core.c",
+        "@driver/core/obhid_desc.c",
+        "@driver/core/obhid_frame.c",
+        "@driver/core/obhid_kbd.c",
+        "@driver/core/obhid_mbox.c",
+        "@driver/core/obhid_ptp.c",
+        "@driver/core/obhid_queue.c"
+      ]
+    }
+  ],
+  "asm": [
+    "@driver/kmdf/obhid_hvc_msvc.asm"
+  ],
+  "linkFlags": [
+    "/INTEGRITYCHECK",
+    "/RELEASE",
+    "/OPT:REF",
+    "/OPT:ICF",
+    "/MERGE:_TEXT=.text",
+    "/MERGE:_PAGE=PAGE",
+    "/SECTION:INIT,d"
+  ],
+  "libs": [
+    "ntoskrnl.lib",
+    "hal.lib",
+    "wdfldr.lib",
+    "wdfdriverentry.lib",
+    "bufferoverflowfastfailk.lib"
+  ],
+  "infErrors": [
+    "2084"
+  ],
+  "variants": {
+    "debug": {
+      "flags": [
+        "/Od",
+        "/Gz",
+        "/std:c11"
+      ],
+      "defines": [
+        "ARM64",
+        "_WIN64",
+        "NTDDI_VERSION=0x0A00000E",
+        "_WIN32_WINNT=0x0A00",
+        "WINVER=0x0A00",
+        "WINNT=1",
+        "OBHID_TEST_INPUT",
+        "DBG=1"
+      ],
+      "sources": [
+        {
+          "flags": [
+            "/W4",
+            "/WX",
+            "/wd4324"
+          ],
+          "files": [
+            "@driver/kmdf/obhid_drv.c",
+            "@driver/kmdf/obhid_hid.c",
+            "@driver/kmdf/obhid_hvc.c",
+            "@driver/core/obhid_core.c",
+            "@driver/core/obhid_desc.c",
+            "@driver/core/obhid_frame.c",
+            "@driver/core/obhid_inject.c",
+            "@driver/core/obhid_kbd.c",
+            "@driver/core/obhid_mbox.c",
+            "@driver/core/obhid_ptp.c",
+            "@driver/core/obhid_queue.c"
+          ]
+        }
+      ]
+    }
+  }
+}

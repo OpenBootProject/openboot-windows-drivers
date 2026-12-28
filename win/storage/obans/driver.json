@@ -1,0 +1,55 @@
+{
+  "name": "obansn",
+  "image": "obans",
+  "version": "1.0.0.0",
+  "inf": "@driver/obansn.inf",
+  "os": "10_NI_ARM64",
+  "flags": [
+    "/O2",
+    "/arch:armv8.1",
+    "/FIobans_kernel.h"
+  ],
+  "defines": [
+    "OBANS_NATIVE=1",
+    "OBANS_RELEASE=1"
+  ],
+  "includes": [
+    "@driver/storport",
+    "@openboot/shared/obans",
+    "@openboot/include"
+  ],
+  "sources": [
+    {
+      "flags": [
+        "/W4",
+        "/WX",
+        "/wd4324"
+      ],
+      "files": [
+        "@driver/storport/obans_storport.c",
+        "@openboot/shared/obans/obans_core.c",
+        "@openboot/shared/obans/obans_scsi.c",
+        "@openboot/shared/obans/obans_prp.c",
+        "@openboot/shared/obans/obans_tags.c",
+        "@openboot/shared/obans/obans_guard.c",
+        "@openboot/shared/obans/obans_native.c",
+        "@openboot/shared/obans/ans_rtkit.c",
+        "@driver/storport/obans_mode.c"
+      ]
+    }
+  ],
+  "libs": [
+    "storport.lib",
+    "ntoskrnl.lib",
+    "hal.lib",
+    "BufferOverflowFastFailK.lib"
+  ],
+  "variants": {
+    "readonly": {
+      "defines": [
+        "OBANS_NATIVE=1",
+        "NVME_NO_WRITE=1"
+      ]
+    }
+  }
+}

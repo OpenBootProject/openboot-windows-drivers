@@ -1,0 +1,99 @@
+{
+  "name": "obwlan",
+  "version": "0.6.6.1",
+  "kmdf": "1.33",
+  "inf": "@driver/obwlan.inf",
+  "defines": [
+    "OBWLAN_KERNEL",
+    "POOL_NX_OPTIN=1",
+    "NTDDI_VERSION=0x0A000010",
+    "_WIN32_WINNT=0x0A00",
+    "NET_VERSION_MAJOR=2",
+    "NET_VERSION_MINOR=5",
+    "WIFI_VERSION_MAJOR=1",
+    "WIFI_VERSION_MINOR=2",
+    "_HAS_EXCEPTIONS=0"
+  ],
+  "includes": [
+    "@driver/core",
+    "@driver/kmdf"
+  ],
+  "kitIncludes": [
+    "{km}\\netcx\\kmdf\\adapter\\2.5",
+    "{km}\\wificx\\1.2",
+    "{km}\\wlan\\2.0",
+    "{shared}\\netcx\\shared\\1.0"
+  ],
+  "kitLibPaths": [
+    "{kmlib}\\netcx\\kmdf\\adapter\\2.5",
+    "{kmlib}\\wificx\\1.2"
+  ],
+  "sources": [
+    {
+      "flags": [
+        "/W4",
+        "/WX",
+        "/wd4324",
+        "/wd4201",
+        "/wd4214"
+      ],
+      "files": [
+        "@driver/kmdf/obwlan.cpp"
+      ]
+    }
+  ],
+  "libs": [
+    "NetAdapterCxStub.lib",
+    "WifiCxStub.lib",
+    "{kmlib}\\wlan\\2.0\\WificxTLVGenParse.lib",
+    "cng.lib",
+    "ndis.lib",
+    "ntoskrnl.lib",
+    "hal.lib",
+    "wdmsec.lib",
+    "ksecdd.lib",
+    "ntstrsafe.lib",
+    "wdfldr.lib",
+    "wdfdriverentry.lib",
+    "libcntpr.lib",
+    "BufferOverflowFastFailK.lib"
+  ],
+  "userMode": [
+    {
+      "output": "obwlanihv.dll",
+      "installed": true,
+      "flags": [
+        "/W4",
+        "/WX",
+        "/O2",
+        "/MT",
+        "/GS",
+        "/guard:cf",
+        "/LD",
+        "/DUNICODE",
+        "/D_UNICODE"
+      ],
+      "includes": [
+        "@driver/core"
+      ],
+      "files": [
+        "@driver/ihv/obwlanihv.c"
+      ],
+      "def": "@driver/ihv/obwlanihv.def",
+      "linkFlags": [
+        "/dll",
+        "/dynamicbase",
+        "/nxcompat",
+        "/guard:cf"
+      ],
+      "libs": [
+        "wlanapi.lib",
+        "bcrypt.lib",
+        "crypt32.lib",
+        "advapi32.lib",
+        "iphlpapi.lib",
+        "kernel32.lib"
+      ]
+    }
+  ]
+}
