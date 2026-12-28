@@ -2,7 +2,7 @@
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 /* obtb_dsd: one property of a _DSD device-properties package, as IOCTL_ACPI_EVAL_METHOD (V1, signature 'BoeA', 4-byte
  * argument header: u16 Type, u16 DataLength) or IOCTL_ACPI_EVAL_METHOD_V2 ('KoeA', 8 bytes: u16 Type, pad, u32 DataLength)
- * returns it (WDK shared/acpiioct.h layouts; same walk as drivers/bluetooth/apple-n1/core/obbt_dsd.c). Pure; used by obtb (tunables)
+ * returns it (WDK shared/acpiioct.h layouts; same walk as drivers/bluetooth/core/obbt_dsd.c). Pure; used by obtb (tunables)
  * and obatc (PHY rows); host-tested by tests/tb_host/test_obtb_dsd.c. */
 #ifndef OBTB_DSD_H
 #define OBTB_DSD_H

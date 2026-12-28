@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
-/* What drivers/wifi/apple-n1/kmdf/obwlan.cpp needs of the kernel, KMDF, NetAdapterCx, WiFiCx and the WDI TLV library, as far as the host simulation (test_sim.cpp) goes: the types with
+/* What drivers/wifi/kmdf/obwlan.cpp needs of the kernel, KMDF, NetAdapterCx, WiFiCx and the WDI TLV library, as far as the host simulation (test_sim.cpp) goes: the types with
  * the members the driver uses, and functions on a simulated clock. Own declarations from the public documentation and from what the driver names; the numbers of enumerators are
  * free unless the driver compares them. run.sh puts empty files with the names of the real headers on the include path. Needs -fshort-wchar. One thread: what would block
  * on a lock of its own is an assertion. */

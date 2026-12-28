@@ -16,6 +16,7 @@
   ],
   "includes": [
     "@driver/core",
+    "@driver/chips/apple-n1",
     "@driver/kmdf"
   ],
   "kitIncludes": [

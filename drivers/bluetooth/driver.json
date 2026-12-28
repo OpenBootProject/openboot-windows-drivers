@@ -10,8 +10,9 @@
     "_WIN32_WINNT=0x0A00"
   ],
   "includes": [
-    "drivers/bluetooth/apple-n1",
+    "drivers/bluetooth",
     "@driver/core",
+    "@driver/chips/apple-n1",
     "@driver/kmdf"
   ],
   "sources": [
@@ -25,7 +26,7 @@
         "@driver/kmdf/obbt_fdo.c",
         "@driver/kmdf/obbt_pdo.c",
         "@driver/kmdf/obbt_scoif.c",
-        "@driver/core/obbt_acipc.c",
+        "@driver/chips/apple-n1/obbt_acipc.c",
         "@driver/core/obbt_hci.c",
         "@driver/core/obbt_dsd.c",
         "@driver/core/obbt_audio.c",

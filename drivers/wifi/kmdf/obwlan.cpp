@@ -52,6 +52,7 @@
 #include <dot11wificxintf.h>
 #include <dot11wificxtypes.hpp>
 #include <TLVGeneratorParser.hpp>
+#include "obwlan_n1.h"
 #include "obwlan_wpa.h"
 #include "obwlan_ihv.h"
 #include "obwlan_sup.h"

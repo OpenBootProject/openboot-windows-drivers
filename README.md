@@ -6,29 +6,32 @@ The graphics driver is still developed in the OpenBoot repository.
 The drivers support two Macs: the MacBook Pro with M5 Pro (`Mac17,8`) and with M5 Max (`Mac17,10`). Other generations are not
 supported yet, neither by these drivers nor by OpenBoot.
 
-| Driver | Device | Hardware id | Has run on | Directory |
-|---|---|---|---|---|
-| `obansn` | internal NVMe disk | `ACPI\OBNV0002` | Mac17,8, Mac17,10 | `drivers/storage/apple-nvme` |
-| `obhid` | built-in keyboard and trackpad | `ACPI\OBHD0001` | Mac17,8, Mac17,10 | `drivers/input/apple-keyboard-trackpad` |
-| `obwlan` | Apple N1 Wi-Fi | `PCI\VEN_106B&DEV_1902` | Mac17,8, Mac17,10 | `drivers/wifi/apple-n1` |
-| `obbt` | Apple N1 Bluetooth | `PCI\VEN_106B&DEV_1903` | Mac17,8, Mac17,10 (pairing not tested) | `drivers/bluetooth/apple-n1` |
-| `obtb` | Thunderbolt host interface | `ACPI\OBTB0001` | Mac17,8, Mac17,10 | `drivers/usb/thunderbolt` |
-| `obatc` | USB-C / Thunderbolt PHY | `ACPI\OBAC0001` | Mac17,8, Mac17,10 | `drivers/usb/phy` |
-| `obusbc` | USB-C controllers (no firmware device yet) | `ACPI\OBUC0001`, `ACPI\OBUC0002` | none | `drivers/usb/controller` |
-| `obhpm` | USB-C port controller (skeleton, no firmware device yet) | `ACPI\OBHP0001` | none | `drivers/usb/port-controller` |
+| Driver | Device | Supported chip | Hardware id | Has run on | Directory |
+|---|---|---|---|---|---|
+| `obansn` | internal NVMe disk | M5 Pro, M5 Max | `ACPI\OBNV0002` | Mac17,8, Mac17,10 | `drivers/storage` |
+| `obhid` | built-in keyboard and trackpad | M5 Pro, M5 Max | `ACPI\OBHD0001` | Mac17,8, Mac17,10 | `drivers/input` |
+| `obwlan` | Wi-Fi | Apple N1 | `PCI\VEN_106B&DEV_1902` | Mac17,8, Mac17,10 | `drivers/wifi` |
+| `obbt` | Bluetooth | Apple N1 | `PCI\VEN_106B&DEV_1903` | Mac17,8, Mac17,10 (pairing not tested) | `drivers/bluetooth` |
+| `obtb` | Thunderbolt host interface | M5 Pro, M5 Max | `ACPI\OBTB0001` | Mac17,8, Mac17,10 | `drivers/usb/thunderbolt` |
+| `obatc` | USB-C / Thunderbolt PHY | M5 Pro, M5 Max | `ACPI\OBAC0001` | Mac17,8, Mac17,10 | `drivers/usb/phy` |
+| `obusbc` | USB-C controllers (no firmware device yet) | none yet | `ACPI\OBUC0001`, `ACPI\OBUC0002` | none | `drivers/usb/controller` |
+| `obhpm` | USB-C port controller (skeleton, no firmware device yet) | none yet | `ACPI\OBHP0001` | none | `drivers/usb/port-controller` |
 
 These runs used packages built from the same sources in the OpenBoot repository. Packages built here have not run on a Mac yet.
 The `ACPI` devices exist only when OpenBoot starts the machine.
 
 ## Layout
 
-- `drivers/<function>/<device>`: one directory for each driver.
+- `drivers/<function>`: one driver for each function. `drivers/usb` holds four, because the USB-C hardware has four separate parts.
+- `drivers/<function>/chips/<chip>`: the code of that driver for one chip.
 - `common/`: code that more than one driver uses.
 - `packages/`: which drivers a Mac needs, one file for each set of Macs that share them.
 
-A different device gets its own driver beside the existing one: a Broadcom Wi-Fi driver would be `drivers/wifi/broadcom`, with its
-own name, INF and hardware ids. The same device in another chip stays one driver. What differs between the chips then goes to
-`common/soc`, which does not exist yet because the code here has no such difference between M5 Pro and M5 Max.
+Support for another chip goes into the existing driver: its code to `chips/<chip>`, its hardware id to the INF. A Broadcom Wi-Fi
+chip would be `drivers/wifi/chips/broadcom`, still in `obwlan`.
+
+`obwlan` and `obbt` know only the Apple N1 so far, and their Windows side is not separate from it yet: `kmdf/` also starts the
+N1 and moves data through its rings. A second chip has to split those files first.
 
 ## Get the sources
 

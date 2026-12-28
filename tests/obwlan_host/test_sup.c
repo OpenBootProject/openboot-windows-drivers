@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // SPDX-FileCopyrightText: 2026 Sasha Kot
-/* obwlan's supervision, pure (drivers/wifi/apple-n1/core/obwlan_sup.h): the join plan against the refusals of 2026-12-22, the link watch, the ladder on a simulated
+/* obwlan's supervision, pure (drivers/wifi/core/obwlan_sup.h): the join plan against the refusals of 2026-12-22, the link watch, the ladder on a simulated
  * clock (Windows' own attempts at the times of a saved log, a night without a network, a dead firmware), the ring's lines. */
-#include "../../drivers/wifi/apple-n1/core/obwlan_sup.h"
+#include "../../drivers/wifi/core/obwlan_sup.h"
 #include <assert.h>
 #include <stdio.h>
 

@@ -8,15 +8,16 @@
 # Usage: check_obbt_pure.sh   (LLVM_NM and LLVM_OBJDUMP name the tools)
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-core=$here/../../drivers/bluetooth/apple-n1/core
+core=$here/../../drivers/bluetooth/core
+chip=$here/../../drivers/bluetooth/chips/apple-n1
 nm=${LLVM_NM:-llvm-nm}
 objdump=${LLVM_OBJDUMP:-llvm-objdump}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 fail=0
-for src in "$core"/*.c; do
+for src in "$core"/*.c "$chip"/*.c; do
     u=$(basename "$src" .c)
-    clang -c -O2 -ffreestanding -mgeneral-regs-only --target=aarch64-linux-gnu -I"$core" -o "$tmp/$u.o" "$src" || { echo "check_obbt_pure: $u does not compile"; fail=1; }
+    clang -c -O2 -ffreestanding -mgeneral-regs-only --target=aarch64-linux-gnu -I"$core" -I"$chip" -o "$tmp/$u.o" "$src" || { echo "check_obbt_pure: $u does not compile"; fail=1; }
 done
 [ $fail -eq 0 ] || exit 1
 ld.lld -r -o "$tmp/all.o" "$tmp"/obbt_*.o || { echo "check_obbt_pure: units do not link"; exit 1; }

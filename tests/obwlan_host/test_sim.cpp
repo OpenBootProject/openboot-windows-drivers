@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // SPDX-FileCopyrightText: 2026 Sasha Kot
-/* The obwlan driver itself (drivers/wifi/apple-n1/kmdf/obwlan.cpp, unchanged) on this host: thin stand-ins for the kernel and the frameworks (fakewdk.h), a firmware that speaks the
+/* The obwlan driver itself (drivers/wifi/kmdf/obwlan.cpp, unchanged) on this host: thin stand-ins for the kernel and the frameworks (fakewdk.h), a firmware that speaks the
  * real rings and messages in the driver's own buffer, the vendor capability of EL2, access points with moods, and a Windows that gives tasks at the times of the driver logs of
  * 2026-12-22. The clock is simulated: a day passes in a moment. What is checked: Windows gets an answer to every task inside its 30 s, no lock is taken twice, no device address
  * leaves the buffer, and whatever goes wrong the link comes back once the cause is gone. None of this is a result on hardware: the firmware's behaviour here is what the
  * logs and the protocol notes say, and a guess where they are silent (the interface restart, the function's reset). */
 #include "fakewdk.h"
 #define OBW_KVA_OK(va) 1
-#include "../../drivers/wifi/apple-n1/kmdf/obwlan.cpp"
+#include "../../drivers/wifi/kmdf/obwlan.cpp"
 
 static int g_fails;
 static const char *g_scene = "";
