@@ -222,7 +222,7 @@ function Test-Inf([string]$Inf, [string[]]$Expected) {
     Write-Host "  infverif /w: $note"
 }
 
-$all = @(Get-ChildItem -Path (Join-Path $root 'win') -Recurse -Filter '*driver.json' | Sort-Object FullName | ForEach-Object {
+$all = @(Get-ChildItem -Path (Join-Path $root 'drivers') -Recurse -Filter '*driver.json' | Sort-Object FullName | ForEach-Object {
     [pscustomobject]@{ Dir = $_.DirectoryName; Data = Read-Json $_.FullName }
 })
 if ($List) {

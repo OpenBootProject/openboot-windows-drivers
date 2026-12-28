@@ -1,15 +1,15 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 // TB_SOURCES: tbsvc_pcie_p0.c
-// TB_TESTSRC: ../../win/usb/obtb/core/obtb_rc.c ../../win/usb/obtb/core/obtb_el2.c ../../win/usb/obtb/core/obtb_seq.c
-/* test_obtb_rc: step RC (win/usb/obtb/core/obtb_rc.c) over a fake root complex: the order of the EL2 calls and the page-0 writes of the F4 sequence,
+// TB_TESTSRC: ../../drivers/usb/thunderbolt/core/obtb_rc.c ../../common/thunderbolt/obtb_el2.c ../../drivers/usb/thunderbolt/core/obtb_seq.c
+/* test_obtb_rc: step RC (drivers/usb/thunderbolt/core/obtb_rc.c) over a fake root complex: the order of the EL2 calls and the page-0 writes of the F4 sequence,
  * the waits with their ceilings, the refusal classes, the teardown order, and that every page-0 write of up and down passes the EL2 allowlist
  * tbp0_check (the same pure function the trap uses) once TB_DART has been installed. */
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-#include "../../win/usb/obtb/core/obtb_rc.h"
-#include "../../win/usb/obtb/core/obtb_el2.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_rc.h"
+#include "../../common/thunderbolt/obtb_el2.h"
 #include "tbsvc_pcie_p0.h"
 
 static int fails;

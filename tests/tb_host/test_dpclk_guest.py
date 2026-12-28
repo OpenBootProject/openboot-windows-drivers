@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 # SPDX-FileCopyrightText: 2026 Sasha Kot
-"""The Windows drivers under win/ never drive the DP pixel clock themselves: the ClkGenSOC DP words, the ATCn_COMMON_DP PS words and
-dp_phyclk are EL2's (TB_SVC call 7, DP_CLK). win/ may name the EL2 call (DP_CLK, dpclk), never dp_phyclk or one of those addresses. A planted self-test proves the
+"""The drivers never drive the DP pixel clock themselves: the ClkGenSOC DP words, the ATCn_COMMON_DP PS words and
+dp_phyclk are EL2's (TB_SVC call 7, DP_CLK). They may name the EL2 call (DP_CLK, dpclk), never dp_phyclk or one of those addresses. A planted self-test proves the
 scan finds a name when there is one. Pure text check. Run: python3 tests/tb_host/test_dpclk_guest.py"""
 import os
 import re
 import unittest
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-WIN = os.path.join(ROOT, 'win')
+TREES = [os.path.join(ROOT, d) for d in ('drivers', 'common')]
 
 # ClkGenSOC ATC0..ATC2 DP words (0x280000048..0x280000077), ATC0..ATC2_COMMON_DP PS words (0x288300098..0x2883000f7), CFG_BLK +0x14..+0x1f
 # of atc-phy1 / atc-phy2 r39; typed by hand, written as hex digits without the 0x prefix and compared case-blind, leading zeros allowed
@@ -24,9 +24,9 @@ def scan_text(text):
     return PAT.findall(text.replace('0x', '').replace('0X', ''))
 
 
-def win_hits():
+def tree_hits():
     hits = []
-    for dp, _dn, fns in os.walk(WIN):
+    for dp, _dn, fns in (e for tree in TREES for e in os.walk(tree)):
         for fn in fns:
             if not fn.lower().endswith(EXTS):
                 continue
@@ -41,9 +41,10 @@ def win_hits():
 
 
 class DpclkNotInGuest(unittest.TestCase):
-    def test_win_tree_has_no_dpclk_names(self):
-        self.assertTrue(os.path.isdir(WIN))
-        self.assertEqual(win_hits(), [])
+    def test_sources_have_no_dpclk_names(self):
+        for tree in TREES:
+            self.assertTrue(os.path.isdir(tree), tree)
+        self.assertEqual(tree_hits(), [])
 
     def test_self_test_finds_planted_names(self):
         for planted in ('x = dp_phyclk_set();', 'write(0x280000058, v);', 'a = 0x00000002883000B8ULL;', 'r39 + 0x14 = 0x2ab200014',

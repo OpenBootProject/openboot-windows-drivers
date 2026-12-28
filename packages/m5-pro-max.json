@@ -1,0 +1,14 @@
+{
+  "macs": [
+    "Mac17,8",
+    "Mac17,10"
+  ],
+  "drivers": [
+    "obansn",
+    "obhid",
+    "obwlan",
+    "obbt",
+    "obtb",
+    "obatc"
+  ]
+}

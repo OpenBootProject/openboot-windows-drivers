@@ -20,7 +20,7 @@ openboot=$(git -C "$top/deps/openboot" rev-parse HEAD)$(dirty "$top/deps/openboo
 
 ssh "$host" "(if exist $win\\src rmdir /s /q $win\\src) & (if exist $win\\out rmdir /s /q $win\\out) & mkdir $win\\src"
 {
-    git -C "$top" ls-files win tools
+    git -C "$top" ls-files drivers common packages tools
     git -C "$top/deps/openboot" ls-files shared include openboot/src | grep -E '\.[ch]$' | sed 's#^#deps/openboot/#'
 } | tar -C "$top" -cf - -T - | ssh "$host" "tar -xf - -C $win\\src"
 kit=nuget

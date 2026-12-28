@@ -5,9 +5,9 @@ CC := clang
 OB := ../../deps/openboot/shared/obans
 M := ../../deps/openboot/openboot/src
 H := ../../deps/openboot/tests/dbg_host
-TOOLS := ../../win/storage/obans/tools
+TOOLS := ../../drivers/storage/apple-nvme/tools
 CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-function \
-	-fsanitize=undefined -fsanitize-trap=undefined -DDBG_HOST -I$(OB) -I$(TOOLS) -I../../win/storage/obans/storport -I$(M) -I../../deps/openboot/include -I$(H) -I.
+	-fsanitize=undefined -fsanitize-trap=undefined -DDBG_HOST -I$(OB) -I$(TOOLS) -I../../drivers/storage/apple-nvme/storport -I$(M) -I../../deps/openboot/include -I$(H) -I.
 
 GROUPS := contract start scsi prp tags guard gate irq rdbench
 CORE := $(OB)/obans_core.c $(OB)/obans_scsi.c $(OB)/obans_prp.c $(OB)/obans_tags.c $(OB)/obans_guard.c
@@ -68,8 +68,8 @@ nowrite:
 	@! nm build/obj/*.o | grep -E ' [TtDdRr] obans_io_(write|flush)'
 	@nm build/objw/*.o | grep -q ' T obans_io_write'
 	@nm build/objw/*.o | grep -q ' T obans_io_flush'
-	@$(CC) $(CFLAGS) -DNVME_NO_WRITE=1 -c -o build/obj/obans_mode.o ../../win/storage/obans/storport/obans_mode.c
-	@$(CC) $(CFLAGS) -UNVME_NO_WRITE -DOBANS_WRITE_GATE_ID=\"hosttest\" -c -o build/objw/obans_mode.o ../../win/storage/obans/storport/obans_mode.c
+	@$(CC) $(CFLAGS) -DNVME_NO_WRITE=1 -c -o build/obj/obans_mode.o ../../drivers/storage/apple-nvme/storport/obans_mode.c
+	@$(CC) $(CFLAGS) -UNVME_NO_WRITE -DOBANS_WRITE_GATE_ID=\"hosttest\" -c -o build/objw/obans_mode.o ../../drivers/storage/apple-nvme/storport/obans_mode.c
 	@! nm build/obj/obans_mode.o | grep -q obans_write_gate
 	@nm build/objw/obans_mode.o | grep -q ' R obans_write_gate'
 	@strings build/objw/obans_mode.o | grep -qx 'obans-write-gate=hosttest'
@@ -119,18 +119,18 @@ release: $(addprefix build/r/test_obans_,$(RGROUPS) native)
 	@for f in $(CORE); do $(CC) $(CFLAGS) -UNVME_NO_WRITE -DOBANS_RELEASE=1 -c -o build/robj/$$(basename $$f .c).o $$f; done
 	@nm build/robj/*.o | grep -q ' T obans_io_write'
 	@nm build/robj/*.o | grep -q ' T obans_io_flush'
-	@$(CC) $(CFLAGS) -UNVME_NO_WRITE -DOBANS_RELEASE=1 -c -o build/robj/obans_mode.o ../../win/storage/obans/storport/obans_mode.c
+	@$(CC) $(CFLAGS) -UNVME_NO_WRITE -DOBANS_RELEASE=1 -c -o build/robj/obans_mode.o ../../drivers/storage/apple-nvme/storport/obans_mode.c
 	@nm build/robj/obans_mode.o | grep -q ' R obans_profile'
 	@! nm build/robj/obans_mode.o | grep -q obans_write_gate
 	@strings build/robj/obans_mode.o | grep -qx 'obans-profile=release'
 	@! strings build/robj/obans_mode.o | grep -q 'obans-write-gate'
-	@! $(CC) $(CFLAGS) -UNVME_NO_WRITE -DOBANS_RELEASE=1 -DOBANS_WRITE_GATE_ID=\"x\" -fsyntax-only ../../win/storage/obans/storport/obans_mode.c 2>/dev/null
-	@$(CC) $(CFLAGS) -DNVME_NO_WRITE=1 -DOBANS_RELEASE=1 -c -o build/robj/obans_mode_ro.o ../../win/storage/obans/storport/obans_mode.c
+	@! $(CC) $(CFLAGS) -UNVME_NO_WRITE -DOBANS_RELEASE=1 -DOBANS_WRITE_GATE_ID=\"x\" -fsyntax-only ../../drivers/storage/apple-nvme/storport/obans_mode.c 2>/dev/null
+	@$(CC) $(CFLAGS) -DNVME_NO_WRITE=1 -DOBANS_RELEASE=1 -c -o build/robj/obans_mode_ro.o ../../drivers/storage/apple-nvme/storport/obans_mode.c
 	@! nm build/robj/obans_mode_ro.o | grep -q obans_profile
 	@echo "obans release: the write groups pass with OBANS_RELEASE and no gate id; obans-profile=release only in the release object; NVME_NO_WRITE=1 still wins; the two profiles exclude each other"
 
 # the driver holds no disk address: no window, ESP or partition constant, no include of the window config, in the core or the glue
 nolba:
-	@! grep -rn -E 'nvme_window_cfg|NVME_WINDOW_|NVME_WRITE_GATE' ../../deps/openboot/shared/obans ../../win/storage/obans/storport || { echo "obans nolba: a compiled window or gate reference"; exit 1; }
+	@! grep -rn -E 'nvme_window_cfg|NVME_WINDOW_|NVME_WRITE_GATE' ../../deps/openboot/shared/obans ../../drivers/storage/apple-nvme/storport || { echo "obans nolba: a compiled window or gate reference"; exit 1; }
 	@! grep -n -i -E '0x[0-9a-f]{7,}' ../../deps/openboot/shared/obans/obans_guard.c  || { echo "obans nolba: a long hex constant in the guard"; exit 1; }
 	@echo "obans nolba: no window, ESP, gate or disk constant in the driver core and glue"

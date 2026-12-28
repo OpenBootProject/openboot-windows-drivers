@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 // TB_SOURCES: obcm_pkt.c obcm_enum.c obcm_policy.c obcm_tunnel.c obcm_event.c tb_nhi_layout.c cable_word.c hpm_decode.c
-// TB_TESTSRC: ../../win/usb/obtb/core/obtb_ev.c ../../win/usb/obtb/core/obtb_cm.c ../../win/usb/obtb/core/obtb_ring0.c ../../win/usb/obtb/core/obtb_u3.c ../../win/usb/obtb/core/obtb_pcie.c ../../win/usb/obtb/core/obtb_dp.c
+// TB_TESTSRC: ../../drivers/usb/thunderbolt/core/obtb_ev.c ../../drivers/usb/thunderbolt/core/obtb_cm.c ../../drivers/usb/thunderbolt/core/obtb_ring0.c ../../drivers/usb/thunderbolt/core/obtb_u3.c ../../drivers/usb/thunderbolt/core/obtb_pcie.c ../../drivers/usb/thunderbolt/core/obtb_dp.c
 /* test_obtb_ev: the port state machine of the obtb event loop (EVENTS-PORTS plan B, core/obtb_ev.c) with fake HPM words and CM requests.
  * The hooks on a real chain are tested in test_obtb_cm.c (t_events). Words: 0x98800013 = the TS5 on port 2 (connected, flipped, USB2, USB4;
  * HW tb5-ev-w2 snapshot), 0x80000071 = port 3 with a USB-only partner (HW topo run), 0 = nothing. */
 #include <stdio.h>
 #include <string.h>
-#include "../../win/usb/obtb/core/obtb_ev.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_ev.h"
 
 static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)

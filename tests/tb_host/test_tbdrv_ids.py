@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
 # SPDX-FileCopyrightText: 2026 Sasha Kot
-"""The Thunderbolt Windows drivers (win/usb/obtb, obatc) bind the ids that TbAcpi.asl emits, and obtb expects the resource shape of
+"""The Thunderbolt Windows drivers (obtb, obatc) bind the ids that TbAcpi.asl emits, and obtb expects the resource shape of
 its SSDT node (9 memory rows, 30 interrupts; obatc: 5 interrupts, no memory). obhpm has no SSDT device yet: its id must stay out of
 the SSDT until one is written. Neither driver connects an interrupt while the SSDT INTIDs are placeholders. Pure text check, no iasl needed. Run: python3 tests/tb_host/test_tbdrv_ids.py"""
 import os
@@ -12,8 +12,11 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ASL = open(os.path.join(ROOT, 'deps/openboot/uefi/OpenBootPkg/Drivers/OpenBootAcpiDxe/TbAcpi/TbAcpi.asl')).read()
 
 
+DIRS = {'obtb': 'thunderbolt', 'obatc': 'phy', 'obhpm': 'port-controller'}
+
+
 def inf_ids(name):
-    text = open(os.path.join(ROOT, 'win/usb/%s/%s.inf' % (name, name))).read()
+    text = open(os.path.join(ROOT, 'drivers/usb/%s/%s.inf' % (DIRS[name], name))).read()
     return re.findall(r'^%DeviceName%\s*=\s*\w+,\s*ACPI\\(\w+)\s*$', text, re.M)
 
 
@@ -42,10 +45,10 @@ class TbDriverIds(unittest.TestCase):
         self.assertNotIn('OBHP0001', ASL)
 
     def test_obtb_resource_shape(self):
-        hdr = open(os.path.join(ROOT, 'win/usb/obtb/kmdf/obtb_drv.h')).read()
+        hdr = open(os.path.join(ROOT, 'drivers/usb/thunderbolt/kmdf/obtb_drv.h')).read()
         enum = re.search(r'enum obtb_row \{(.*?)\};', hdr, re.S).group(1)
         rows = len(re.findall(r'OBTB_ROW_(?!COUNT)\w+', enum))
-        nirq = drv_const('win/usb/obtb/kmdf/obtb_drv.h', r'#define OBTB_NIRQ (\d+)')
+        nirq = drv_const('drivers/usb/thunderbolt/kmdf/obtb_drv.h', r'#define OBTB_NIRQ (\d+)')
         for dev in ('TBN1', 'TBN2'):
             b = device_block(dev)
             # the last row (the root's port-config page 0: apciec1 on TBN1, apciec2 on TBN2) is optional in the driver and present on both
@@ -56,7 +59,7 @@ class TbDriverIds(unittest.TestCase):
             self.assertEqual(len(re.findall(r'\n\s*Interrupt \(', b)), nirq + 1, dev)
 
     def test_obatc_resource_shape(self):
-        nirq = drv_const('win/usb/obatc/kmdf/obatc_drv.c', r'#define OBATC_NIRQ (\d+)')
+        nirq = drv_const('drivers/usb/phy/kmdf/obatc_drv.c', r'#define OBATC_NIRQ (\d+)')
         for dev in ('ATC1', 'ATC2'):
             b = device_block(dev)
             self.assertEqual(len(re.findall(r'QWordMemory', b)), 0, dev)
@@ -70,7 +73,7 @@ class TbDriverIds(unittest.TestCase):
         self.assertNotIn('placeholder pool', ASL)
         creates = {}
         plain_creates = {}
-        for d in ('win/usb/obtb', 'win/usb/obatc'):
+        for d in ('drivers/usb/thunderbolt', 'drivers/usb/phy', 'common'):
             for dirpath, _, files in os.walk(os.path.join(ROOT, d)):
                 if os.path.basename(dirpath) == 'out':
                     continue
@@ -88,8 +91,8 @@ class TbDriverIds(unittest.TestCase):
                         # the calls that exist without OBTB_DPFWD (the DP line's own block has no nested #if)
                         plain = re.sub(r'#ifdef OBTB_DPFWD\b.*?#endif', '', code, flags=re.S)
                         plain_creates[rel] = len(re.findall(r'WdfInterruptCreate\(', plain))
-        self.assertEqual(creates, {'win/usb/obtb/kmdf/obtb_irq.c': 3})
-        self.assertEqual(plain_creates, {'win/usb/obtb/kmdf/obtb_irq.c': 2})
+        self.assertEqual(creates, {'drivers/usb/thunderbolt/kmdf/obtb_irq.c': 3})
+        self.assertEqual(plain_creates, {'drivers/usb/thunderbolt/kmdf/obtb_irq.c': 2})
 
 
 if __name__ == '__main__':

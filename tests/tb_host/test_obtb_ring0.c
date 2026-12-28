@@ -3,10 +3,10 @@
 /* obtb_ring0: ring-0 start writes, page layout, reply decode (the reply bytes of hardware run tb5-deep-8..10) and the DART
  * identity entries, all against the values the monitor wrote in the passing runs. */
 // TB_SOURCES: tb_nhi_layout.c obcm_pkt.c
-// TB_TESTSRC: ../../win/usb/obtb/core/obtb_ring0.c
+// TB_TESTSRC: ../../drivers/usb/thunderbolt/core/obtb_ring0.c
 #include <stdio.h>
 #include <string.h>
-#include "../../win/usb/obtb/core/obtb_ring0.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_ring0.h"
 #include "obcm_pkt.h"
 
 static int fails;

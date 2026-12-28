@@ -2,10 +2,10 @@
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 /* obatc_rows: the "atc-phy-rows" _DSD buffer into PHY row addresses. */
 // TB_SOURCES:
-// TB_TESTSRC: ../../win/usb/obatc/core/obatc_rows.c
+// TB_TESTSRC: ../../drivers/usb/phy/core/obatc_rows.c
 #include <stdio.h>
 #include <string.h>
-#include "../../win/usb/obatc/core/obatc_rows.h"
+#include "../../drivers/usb/phy/core/obatc_rows.h"
 
 static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fails++; } } while (0)

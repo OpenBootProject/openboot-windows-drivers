@@ -1,7 +1,7 @@
-# Host tests of win/usb/obusbc/core, the KMDF-independent dwc3 and ATC glue of the Windows driver. One binary per group: build/test_obusbc_<group>
+# Host tests of drivers/usb/controller/core, the KMDF-independent dwc3 and ATC glue of the Windows driver. One binary per group: build/test_obusbc_<group>
 # from test_obusbc_<group>.c, the shared runner (the dbg_host one), the rig and the core.
 CC := clang
-OB := ../../win/usb/obusbc/core
+OB := ../../drivers/usb/controller/core
 H := ../../deps/openboot/tests/dbg_host
 CFLAGS := -std=gnu11 -O1 -g -Wall -Wextra -Werror -Wno-unused-parameter \
 	-fsanitize=undefined -fsanitize-trap=undefined -DDBG_HOST -I$(OB) -I../../deps/openboot/openboot/src -I../../deps/openboot/include -I$(H) -I.

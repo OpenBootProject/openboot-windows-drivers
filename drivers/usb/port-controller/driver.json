@@ -4,13 +4,8 @@
   "kmdf": "1.33",
   "inf": "@driver/obhpm.inf",
   "includes": [
-    "win/usb/obtb/kmdf/shim",
-    "win/usb/obhpm/core",
-    "win/usb/obatc/core",
-    "win/usb/obtb/core",
-    "win/usb/obhpm/kmdf",
-    "@openboot/openboot/src/tbcore",
-    "@openboot/openboot/src/soc/t6050"
+    "@driver/core",
+    "@driver/kmdf"
   ],
   "sources": [
     {

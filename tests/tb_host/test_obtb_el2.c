@@ -3,11 +3,11 @@
 /* obtb_el2: the driver side of TB_PWR: encoding, status mapping, ABI check, retry policy as deadlines, LSTX level choice; the op / status /
  * state numbers are checked against the EL2 header tbsvc_pwr.h (one ABI, two copies). */
 // TB_SOURCES:
-// TB_TESTSRC: ../../win/usb/obtb/core/obtb_el2.c ../../win/usb/obtb/core/obtb_seq.c
+// TB_TESTSRC: ../../common/thunderbolt/obtb_el2.c ../../drivers/usb/thunderbolt/core/obtb_seq.c
 #include <stdio.h>
 #include <string.h>
-#include "../../win/usb/obtb/core/obtb_el2.h"
-#include "../../win/usb/obtb/core/obtb_seq.h"
+#include "../../common/thunderbolt/obtb_el2.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_seq.h"
 #include "tbsvc_pwr.h"
 #include "tbsvc_hpm.h"
 #include "tbsvc_dart.h"

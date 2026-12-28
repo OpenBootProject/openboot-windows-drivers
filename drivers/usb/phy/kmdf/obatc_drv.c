@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
-/* obatc: one device per ATC port (ATC1 = port 2, ATC2 = port 3; SSDT ids in docs-src/drivers/acpi-ids.md). SKELETON: it keeps the
+/* obatc: one device per ATC port (ATC1 = port 2, ATC2 = port 3; SSDT ids in docs-src/drivers/acpi-ids.md). It keeps the
  * PHY open/close rules (core/obatc_state.c, host-tested) and publishes OBATC_IF. By default phy_open and phy_close change the
  * state only and no register is mapped. The _CRS carries the 5 usb-drd lines only.
  * Build switch OBATC_PHY_SEQ (default off): PrepareHardware reads "port-number", the PHY rows ("atc-phy-rows", core/obatc_rows.c),
@@ -11,8 +11,7 @@
  * and phy_close runs shutdown part B. The PHY's PMGR gates
  * (USB_AON_V, COMMON, PHYMXWRAP) are PMGR registers that nobody writes (on at launch on this machine): ObaPlatPower(on) and the A6
  * hook ask the EL2 TB_PWR service (QUERY only, openboot/src/tbsvc/tbsvc_pwr.h, image switch TB_SVC_PWR=1) whether COMMON and
- * PHYMXWRAP read on, and fail otherwise; an image without the service stops phy_open(CIO) there (STATUS_NOT_IMPLEMENTED).
- * Not run on hardware under Windows. */
+ * PHYMXWRAP read on, and fail otherwise; an image without the service stops phy_open(CIO) there (STATUS_NOT_IMPLEMENTED). */
 #include <ntddk.h>
 #include <wdf.h>
 #include <acpiioct.h>
@@ -26,7 +25,7 @@
 #include "obatc_u3.h"
 #include "obtb_dsd.h"
 #include "tb_phy_cio_seq.h"
-#include "../../obtb/kmdf/obtb_el2_km.h"
+#include "obtb_el2_km.h"
 #include "oblog.h"
 #include <ntstrsafe.h>
 

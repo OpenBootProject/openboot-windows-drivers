@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 // TB_SOURCES:
-// TB_TESTSRC: ../../win/usb/obatc/core/obatc_phycpu.c
+// TB_TESTSRC: ../../drivers/usb/phy/core/obatc_phycpu.c
 /* obatc_phycpu: the PHY CPU RTKit cold boot against the monitor trace of tb5-w9f-6 (tb phyup 2, TBV PHYUP PASS eps=0x3): every rx
  * line gets exactly the tx lines the monitor sent, in order. Plus the timeout branch (IOP power asked once) and the bounds. */
 #include <stdio.h>
-#include "../../win/usb/obatc/core/obatc_phycpu.h"
+#include "../../drivers/usb/phy/core/obatc_phycpu.h"
 
 static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fails++; } } while (0)

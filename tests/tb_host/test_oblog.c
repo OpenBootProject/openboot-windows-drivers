@@ -2,11 +2,11 @@
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 /* oblog: the log mirror ring of the obtb / obatc bring-up builds: order, wrap, truncation, sanitising, REG_MULTI_SZ packing. */
 // TB_SOURCES:
-// TB_TESTSRC: ../../win/usb/obtb/core/oblog.c
+// TB_TESTSRC: ../../common/thunderbolt/oblog.c
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../../win/usb/obtb/core/oblog.h"
+#include "../../common/thunderbolt/oblog.h"
 
 static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fails++; } } while (0)

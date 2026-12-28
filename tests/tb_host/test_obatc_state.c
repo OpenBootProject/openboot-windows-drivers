@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 // TB_SOURCES:
-// TB_TESTSRC: ../../win/usb/obatc/core/obatc_state.c
+// TB_TESTSRC: ../../drivers/usb/phy/core/obatc_state.c
 #include <stdio.h>
-#include "../../win/usb/obatc/core/obatc_state.h"
+#include "../../drivers/usb/phy/core/obatc_state.h"
 
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); return 1; } } while (0)
 

@@ -13,11 +13,11 @@
     "OBTB_DPFWD"
   ],
   "includes": [
-    "win/usb/obtb/kmdf/shim",
-    "win/usb/obhpm/core",
-    "win/usb/obatc/core",
-    "win/usb/obtb/core",
-    "win/usb/obtb/kmdf",
+    "common/include",
+    "common/thunderbolt",
+    "drivers/usb/phy/core",
+    "@driver/core",
+    "@driver/kmdf",
     "@openboot/openboot/src/tbcore",
     "@openboot/openboot/src/soc/t6050"
   ],
@@ -34,7 +34,7 @@
         "@driver/kmdf/obtb_bringup.c",
         "@driver/kmdf/obtb_irq.c",
         "@driver/kmdf/obtb_events.c",
-        "@driver/kmdf/obtb_el2_km.c"
+        "common/thunderbolt/obtb_el2_km.c"
       ]
     },
     {
@@ -51,9 +51,9 @@
         "@driver/core/obtb_ev.c",
         "@driver/core/obtb_rc.c",
         "@driver/core/obtb_seq.c",
-        "@driver/core/oblog.c",
-        "@driver/core/obtb_dsd.c",
-        "@driver/core/obtb_el2.c",
+        "common/thunderbolt/oblog.c",
+        "common/thunderbolt/obtb_dsd.c",
+        "common/thunderbolt/obtb_el2.c",
         "@driver/core/obtb_dpl.c",
         "@openboot/openboot/src/tbcore/obcm_pkt.c",
         "@openboot/openboot/src/tbcore/obcm_enum.c",
@@ -72,7 +72,7 @@
     }
   ],
   "asm": [
-    "win/input/obhid/kmdf/obhid_hvc_msvc.asm"
+    "common/hypercall/obhid_hvc_msvc.asm"
   ],
   "libs": [
     "ntoskrnl.lib",

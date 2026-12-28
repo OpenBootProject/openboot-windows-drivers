@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 /* The kernel-mode CRT include directory of the WDK has no <stdint.h>; the user-mode one conflicts with ntddk.h. tbcore needs only
- * the fixed-width types, so this shim (ARM64, LLP64) is found first through /I win\usb\obtb\kmdf\shim. */
+ * the fixed-width types, so this shim (ARM64, LLP64) is found first through /I common\include. */
 #ifndef OBTB_SHIM_STDINT_H
 #define OBTB_SHIM_STDINT_H
 

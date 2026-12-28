@@ -2,10 +2,10 @@
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 /* obtb_dsd: buffer and integer properties out of a _DSD evaluation result, V1 and V2 argument headers. */
 // TB_SOURCES:
-// TB_TESTSRC: ../../win/usb/obtb/core/obtb_dsd.c
+// TB_TESTSRC: ../../common/thunderbolt/obtb_dsd.c
 #include <stdio.h>
 #include <string.h>
-#include "../../win/usb/obtb/core/obtb_dsd.h"
+#include "../../common/thunderbolt/obtb_dsd.h"
 
 static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fails++; } } while (0)

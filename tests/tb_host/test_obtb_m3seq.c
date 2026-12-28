@@ -2,9 +2,9 @@
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 /* obtb_m3seq against the message trace of the hardware runs tb5-deep-6..10 / tb5-h5-default (port 2). */
 // TB_SOURCES:
-// TB_TESTSRC: ../../win/usb/obtb/core/obtb_m3seq.c
+// TB_TESTSRC: ../../drivers/usb/thunderbolt/core/obtb_m3seq.c
 #include <stdio.h>
-#include "../../win/usb/obtb/core/obtb_m3seq.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_m3seq.h"
 
 static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); fails++; } } while (0)

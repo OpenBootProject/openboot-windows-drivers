@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 // TB_SOURCES: dp_seq.c
-// TB_TESTSRC: ../../win/usb/obtb/core/obtb_dpl.c
+// TB_TESTSRC: ../../drivers/usb/thunderbolt/core/obtb_dpl.c
 /* Host test of obtb_dpl (the DP link executor of obtb): over a fake MMIO and a fake DP_CLK, the register write log of every action equals the
  * write log of dp_seq driven directly in the monitor's order (tbmon_dp.c on_call); the gates, the refusals, and the dpxbar readiness wait
  * (no blind delay: a fake register that rises after N reads, one that never rises, a clock that does not advance). */
@@ -9,8 +9,8 @@
 #include <stdlib.h>
 #include <stdarg.h>
 #include <string.h>
-#include "../../win/usb/obtb/core/obtb_dpl.h"
-#include "../../win/usb/obtb/core/obtb_el2.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_dpl.h"
+#include "../../common/thunderbolt/obtb_el2.h"
 #include "../../deps/openboot/openboot/src/dcpx/dcpx_proto.h"
 
 static int fails;

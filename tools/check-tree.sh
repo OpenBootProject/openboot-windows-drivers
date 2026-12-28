@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # SPDX-FileCopyrightText: 2026 Sasha Kot
-# Rules for the tracked files: no binaries, keys, private paths or addresses, no captured firmware data, SPDX tags in sources.
+# Rules for the tracked files: no binaries, keys, private paths or addresses, no captured firmware data, SPDX tags in sources,
+# unique driver names, and only existing drivers in packages/.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 bad=0
@@ -23,5 +24,24 @@ done < <(files | tr '\n' '\0' | xargs -0 stat -c '%s %n')
 while read -r f; do
     head -n 10 "$f" | grep -q 'SPDX-License-Identifier:' || { echo "check-tree: no SPDX tag: $f"; bad=1; }
 done < <(files | grep -E '\.(c|cpp|h|py|sh|ps1|inf)$')
+python3 - <<'PY' || bad=1
+import collections, glob, json, sys
+problems = []
+names = collections.Counter(json.load(open(p))['name'] for p in glob.glob('drivers/**/driver.json', recursive=True))
+problems += ['two drivers are named ' + n for n, c in names.items() if c > 1]
+macs = collections.Counter()
+sets = glob.glob('packages/*.json')
+if not names or not sets:
+    problems.append('no drivers or no packages found')
+for p in sets:
+    d = json.load(open(p))
+    macs.update(d['macs'])
+    problems += ['%s: no driver %s' % (p, n) for n in d['drivers'] if n not in names]
+    problems += ['%s: %s twice' % (p, n) for n, c in collections.Counter(d['drivers']).items() if c > 1]
+problems += ['%s is in packages/ more than once' % m for m, c in macs.items() if c > 1]
+for m in problems:
+    print('check-tree: ' + m)
+sys.exit(bool(problems))
+PY
 [ $bad = 0 ] && echo "check-tree: ok"
 exit $bad

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 // TB_SOURCES: obcm_pkt.c obcm_enum.c obcm_policy.c obcm_tunnel.c obcm_event.c tb_nhi_layout.c cable_word.c hpm_decode.c
-// TB_TESTSRC: fabsim.c ../../win/usb/obtb/core/obtb_cm.c ../../win/usb/obtb/core/obtb_ring0.c ../../win/usb/obtb/core/obtb_u3.c ../../win/usb/obtb/core/obtb_pcie.c ../../win/usb/obtb/core/obtb_ev.c ../../win/usb/obtb/core/obtb_dp.c
+// TB_TESTSRC: fabsim.c ../../drivers/usb/thunderbolt/core/obtb_cm.c ../../drivers/usb/thunderbolt/core/obtb_ring0.c ../../drivers/usb/thunderbolt/core/obtb_u3.c ../../drivers/usb/thunderbolt/core/obtb_pcie.c ../../drivers/usb/thunderbolt/core/obtb_ev.c ../../drivers/usb/thunderbolt/core/obtb_dp.c
 /* test_obtb_cm: the obtb connection manager (step ENUM) end to end over a fake NHI ring 0 whose far side is fabsim (host -> TS5 ->
  * XDR -> XDR, the observed chain). The fake parses the TX descriptors in the DMA page itself (address, length, pdf), hands the
  * frame to fabsim and writes the answers and queued events into the posted RX descriptors (done bit 21, length, pdf 15:12), as the
@@ -14,12 +14,12 @@
 #include <stdarg.h>
 #include "fabsim.h"
 #include "drom_vectors.inc"
-#include "../../win/usb/obtb/core/obtb_cm.h"
-#include "../../win/usb/obtb/core/obtb_ring0.h"
-#include "../../win/usb/obtb/core/obtb_u3.h"
-#include "../../win/usb/obtb/core/obtb_pcie.h"
-#include "../../win/usb/obtb/core/obtb_dp.h"
-#include "../../win/usb/obtb/core/obtb_ev.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_cm.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_ring0.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_u3.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_pcie.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_dp.h"
+#include "../../drivers/usb/thunderbolt/core/obtb_ev.h"
 #include "tb_nhi_layout.h"
 
 static int fails;

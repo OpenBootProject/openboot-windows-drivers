@@ -10,7 +10,7 @@
     "_WIN32_WINNT=0x0A00"
   ],
   "includes": [
-    "win/network/obbt-n1",
+    "drivers/bluetooth/apple-n1",
     "@driver/core",
     "@driver/kmdf"
   ],

@@ -10,7 +10,7 @@
 #include <wlanapi.h>
 #include <wlanihv.h>
 #include <stdio.h>
-#include "obwlan_ihv.h" /* -I win/network/obwlan-n1/core */
+#include "obwlan_ihv.h" /* -I drivers/wifi/apple-n1/core */
 
 static DOT11EXT_IHV_HANDLERS H;
 static HANDLE evPre, evPost, evUi, evSecret, evElse, nicSvc; /* nicSvc: the service handle the driver was last asked through */

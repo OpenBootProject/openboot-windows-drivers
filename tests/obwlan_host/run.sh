@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # SPDX-FileCopyrightText: 2026 Sasha Kot
-# Every host test of the obwlan driver (win/network/obwlan-n1). Usage: tests/obwlan_host/run.sh [random runs of the simulation, default 30].
+# Every host test of the obwlan driver (drivers/wifi/apple-n1). Usage: tests/obwlan_host/run.sh [random runs of the simulation, default 30].
 # test_core, test_conn, test_ihv, test_sup and test_handshake.py cover the pure code in core/. test_sim runs the driver's own kmdf/obwlan.cpp on a simulated clock against a
 # simulated firmware and Windows (test_sim.cpp, fakewdk.h). ihv_harness.c needs the Windows build machine (tools/win/test-obwlanihv.sh). None of it is a result on hardware.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-core=$here/../../win/network/obwlan-n1/core
+core=$here/../../drivers/wifi/apple-n1/core
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 san="-g -fsanitize=address,undefined -fno-sanitize=alignment -fno-sanitize-recover=undefined"

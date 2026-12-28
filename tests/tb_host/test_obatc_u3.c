@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* SPDX-FileCopyrightText: 2026 Sasha Kot */
 // TB_SOURCES:
-// TB_TESTSRC: ../../win/usb/obatc/core/obatc_u3.c
+// TB_TESTSRC: ../../drivers/usb/phy/core/obatc_u3.c
 /* test_obatc_u3: the PIPE mux sequence of obatc_u3 against a fake register file: write order (overrides, lock, clock off, mode, clock,
  * overrides off, lock release, ready), the lock handshake only with AON bit 0, 0x22 -> 0x21 ending, NON_SELECTED_OVERRIDE (+0x20) and
  * the xHCI row never written (PORTSC is never written), a ready timeout and a missing lock ack are reported, every wait is bounded. */
 #include <stdio.h>
 #include <string.h>
-#include "../../win/usb/obatc/core/obatc_u3.h"
+#include "../../drivers/usb/phy/core/obatc_u3.h"
 
 static int fails;
 #define CHECK(c) do { if (!(c)) { printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)

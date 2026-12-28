@@ -43,7 +43,7 @@
     }
   ],
   "asm": [
-    "@driver/kmdf/obhid_hvc_msvc.asm"
+    "common/hypercall/obhid_hvc_msvc.asm"
   ],
   "linkFlags": [
     "/INTEGRITYCHECK",

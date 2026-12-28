@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # SPDX-FileCopyrightText: 2026 Sasha Kot
-# Host tests of the Thunderbolt drivers (win/usb/obtb, win/usb/obatc) with the connection-manager core of OpenBoot.
+# Host tests of the Thunderbolt drivers (drivers/usb/thunderbolt, drivers/usb/phy, common/thunderbolt) with the connection-manager core of OpenBoot.
 # Each test_*.c names the sources it needs in a header line
 #   // TB_SOURCES: a.c b.c        (a name is looked up in tbcore first, then in soc/t6050, then in tbsvc; the line may be absent or empty)
 # Optional second header line  // TB_TESTSRC: fabsim.c  names helper sources in tests/tb_host.
@@ -24,7 +24,7 @@ for t in test_*.c; do
 	done
 	for s in $(sed -n 's|^// *TB_TESTSRC:||p' "$t" | head -1); do srcs="$srcs $s"; done
 	# shellcheck disable=SC2086
-	if ! $CC -std=c99 -Wall -Werror -I"$CORE" -I"$SOC" -I"$SVC" -I. ${TB_CFLAGS:-} -o "$OUT/$name" "$t" $srcs; then
+	if ! $CC -std=c99 -Wall -Werror -I"$CORE" -I"$SOC" -I"$SVC" -I../../common/thunderbolt -I. ${TB_CFLAGS:-} -o "$OUT/$name" "$t" $srcs; then
 		echo "FAIL (build) $name"; fail=1; continue
 	fi
 	if "$OUT/$name"; then echo "PASS $name"; else echo "FAIL (run) $name"; fail=1; fi
