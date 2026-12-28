@@ -1,6 +1,6 @@
 {
   "name": "obwlan",
-  "version": "0.6.6.1",
+  "version": "0.6.7.0",
   "kmdf": "1.33",
   "inf": "@driver/obwlan.inf",
   "defines": [
