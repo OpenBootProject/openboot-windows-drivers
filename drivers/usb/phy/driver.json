@@ -1,6 +1,6 @@
 {
   "name": "obatc",
-  "version": "1.2.9.0",
+  "version": "1.2.11.0",
   "kmdf": "1.33",
   "inf": "@driver/obatc.inf",
   "defines": [
@@ -39,7 +39,8 @@
         "common/thunderbolt/obtb_dsd.c",
         "common/thunderbolt/obtb_el2.c",
         "@openboot/openboot/src/soc/t6050/tb_phy_cio_seq.c",
-        "@openboot/openboot/src/soc/t6050/tb_pmgr_ps.c"
+        "@openboot/openboot/src/soc/t6050/tb_pmgr_ps.c",
+        "@openboot/openboot/src/soc/t6050/usb_ss_pipe.c"
       ]
     }
   ],
