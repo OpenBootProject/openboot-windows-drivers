@@ -17,7 +17,8 @@ supported yet, neither by these drivers nor by OpenBoot.
 | `obusbc` | USB-C controllers (no firmware device yet) | none yet | `ACPI\OBUC0001`, `ACPI\OBUC0002` | none | `drivers/usb/controller` |
 | `obhpm` | USB-C port controller (skeleton, no firmware device yet) | none yet | `ACPI\OBHP0001` | none | `drivers/usb/port-controller` |
 
-These runs used packages built from the same sources in the OpenBoot repository. Packages built here have not run on a Mac yet.
+The runs on Mac17,10 and the runs of `obansn` used packages built from the OpenBoot repository. On Mac17,8 the packages built here
+have run for `obhid`, `obbt`, `obwlan`, `obtb` and `obatc`.
 The `ACPI` devices exist only when OpenBoot starts the machine.
 
 ## Layout
