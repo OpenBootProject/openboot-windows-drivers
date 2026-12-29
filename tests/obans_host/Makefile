@@ -26,6 +26,7 @@ test: $(addprefix build/test_obans_,$(GROUPS)) build/test_obans_write $(addprefi
 	@set -e; for g in $(GROUPS) write native; do build/test_obans_$$g; done
 	@build/w/test_obans_native
 	@$(MAKE) --no-print-directory writesuite nowrite pure native-pure release nolba
+	@bash ./check_obans_inf.sh
 	@echo "obans_host: ALL PASS"
 
 writesuite:

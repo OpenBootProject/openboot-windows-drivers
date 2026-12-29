@@ -29,6 +29,7 @@ for t in test_*.c; do
 	fi
 	if "$OUT/$name"; then echo "PASS $name"; else echo "FAIL (run) $name"; fail=1; fi
 done
+n=$((n+1)); if bash ./check_el2_numbers.sh; then echo "PASS check_el2_numbers"; else echo "FAIL (run) check_el2_numbers"; fail=1; fi
 # Python host tests (test_*.py) run after the C tests; absent = nothing to do
 for t in test_*.py; do
 	[ -e "$t" ] || continue

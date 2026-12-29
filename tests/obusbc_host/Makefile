@@ -13,6 +13,7 @@ CORE := $(wildcard $(OB)/*.c)
 test: $(addprefix build/test_obusbc_,$(GROUPS))
 	@set -e; for g in $(GROUPS); do build/test_obusbc_$$g; done
 	@bash ./check_obusbc_pure.sh
+	@bash ./check_obusbc_inf.sh
 	@echo "obusbc_host: ALL PASS"
 
 build/test_obusbc_%: test_obusbc_%.c test_main.c obusbc_rig.c $(CORE) $(wildcard $(OB)/*.h)
