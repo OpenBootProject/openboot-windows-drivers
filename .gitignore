@@ -4,3 +4,19 @@ __pycache__/
 *.pfx
 *.pem
 *.key
+*.py[cod]
+.pytest_cache/
+
+# Data from Apple software (drivers/gpu/agxkmd/README.md): never commit it
+agx_replay_data.h
+agx_replay2_data.h
+agx_ktab_data.h
+agx_k6_data.h
+agx_pwrblk.h
+agx_pwrblk2.h
+agx_dvfs.h
+kernel_vectors.h
+g10_vary.h
+tests/agxumd_host/data/*_cap.h
+tests/agxumd_host/data/*_ub.h
+tests/agxumd_host/data/*_att.h

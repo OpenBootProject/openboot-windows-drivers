@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # SPDX-FileCopyrightText: 2026 Sasha Kot
 # Every host test, in parallel. Usage: tests/run.sh [suite...]   suites: obans obhid obbt obusbc obwlan tb
+# Not run: agxkmd and agxumd need headers that are not published (drivers/gpu/agxkmd/README.md), agxpkg and winetests need more.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 [ -d deps/openboot/shared ] || { echo "run.sh: no OpenBoot sources: git submodule update --init" >&2; exit 2; }

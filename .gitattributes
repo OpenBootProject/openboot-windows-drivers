@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
+drivers/gpu/agxumd/gg_bits.tsv merge=union
+# keeps the line ends of the original
+tools/agx3c/tests/data/psuav/t_oit_cs_real.hlsl -text

@@ -1,0 +1,39 @@
+OpenBoot Windows drivers
+Copyright (c) 2026 Sasha Kot
+
+This repository contains or derives from the following third-party works. Each file keeps its own notice; the licence texts are in
+LICENSES/. Everything OpenBoot itself uses is listed in deps/openboot/NOTICE.
+
+- Mesa (https://www.mesa3d.org, MIT): the shader compiler in tools/agx3c follows Mesa's AGX compiler (register allocation, GS and
+  tessellation lowering) and drivers/gpu/agxumd/agxumd_layout.* ports Mesa's ail texture layout. Copyright 2015 Intel Corporation,
+  2019 and 2025 Collabora Ltd., 2021-2023 Alyssa Rosenzweig, 2023-2025 Valve Corporation. The notices are in the file heads,
+  tools/agx3c/native/NOTICE and drivers/gpu/agxumd/NOTICE. The comments of tools/agxcap/agxfb.py and tools/agxgen/fbc.py name Mesa's
+  layout rules; the MIT notice of agxumd_layout.c applies to any line that was ported from Mesa there.
+- Microsoft Corporation (MIT): the D3D11 reference tessellator (tools/agx3c/tess/agx_tess.h, .cl, the generated agx3c_tess_spv.h, as
+  adapted by Mesa), the HLSL sample tools/agx3c/tests/data/psuav/t_oit_cs_real.hlsl, and
+  tools/agx3c/tests/data/relatch/sort_transpose_cs.dxil, compiled from the ComputeShaderSort11 sample.
+- Diligent Graphics LLC (Apache-2.0): oit.fxh, common.fxh, clear_oit_layers.csh and the oit_clear_cs.dxil compiled from them, in
+  tools/agx3c/tests/data/relatch, come from Tutorial29_OIT of https://github.com/DiligentGraphics/DiligentSamples. Test data only.
+- eiln/avd (MIT) and libvpx (BSD-3-Clause, Copyright 2010 The WebM Project authors, with the WebM "Additional IP Rights Grant
+  (Patents)" of https://www.webmproject.org/license/additional/): the VP9 default probability tables in
+  drivers/gpu/agxkmd/avd/gen/vp9_tables.py and gen_vp9_tables.py.
+- Wine (LGPL-2.1-or-later, Copyright the Wine project contributors): tests/winetests/patches/d3d11-winetests.patch is a diff of
+  dlls/d3d11/tests/d3d11.c. Wine itself is not part of this repository: build.sh fetches a release and builds a separate test program
+  that is never linked into a driver or shipped with one.
+
+Trademarks: Apple, macOS, Apple silicon, M5, Windows and Microsoft are trademarks of their owners. This project is independent and is
+not affiliated with or endorsed by them.
+
+Provenance of the hardware knowledge: the interface and instruction-set facts come from observation of the hardware, from captured
+driver behaviour, from comparing against the output of Apple's own shader compiler on the maintainer's machine (tools/agxoracle is the
+harness; the compiler is not distributed), and from static analysis of Apple binaries. Decompiler listings, disassembly and emulator
+traces are not included.
+No Apple code, firmware or binaries are included, and no captured or Apple-compiled shader or kernel programs, state-loader programs or
+memory images. The places that need such data are built against stub files, or do not build; the list is in
+drivers/gpu/agxkmd/README.md. The suites that include the missing headers (tests/agxkmd_host, tests/agxumd_host) build only when the
+headers are supplied.
+What is included are short instruction encodings that the project's own assembler and emitters produce (for example the 8-byte constant
+program of drivers/gpu/agxumd/agxumd_cs.c, the 10-byte plain template end in drivers/gpu/agxumd/agxumd_pipe.c and the 8 to 20 byte
+sequences the tests compare emitted code against), descriptor states observed on the hardware
+(tests/agxumd_host/data/texdesc_golden.h), the project's own test textures read back from the GPU (tests/agxumd_host/data/gg2c2), and
+DXIL and DXBC containers compiled from HLSL with Microsoft's compiler.

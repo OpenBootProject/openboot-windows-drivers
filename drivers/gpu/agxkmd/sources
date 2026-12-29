@@ -1,0 +1,61 @@
+# WDK build file for the AGX WDDM kernel-mode driver (agxkmd.sys).
+# NOT the build that is used: drivers/gpu/agxkmd/build.cmd (EWDK cl/link on build-vm, tools/win/build-agxkmd.sh) builds core\*.c and wddm\*.c by
+# wildcard. This list is kept in step with core\ only as a reference for a later build.exe/.vcxproj translation.
+# The WDK 26100 ARM64 flow is MSBuild/.vcxproj
+# (ConfigurationType=Driver, DriverType=WDM, PlatformToolset=WindowsKernelModeDriver10.0,
+# Platform=ARM64). This file is the
+# legacy build.exe form, kept in the shape of win/debug/kdcom-samsung/sources; translate it into a
+# .vcxproj when the first real build happens.
+#
+# From an EWDK/WDK command prompt:
+#   pushd drivers\gpu\agxkmd
+#   build -cZ
+
+TARGETNAME=agxkmd
+TARGETTYPE=DRIVER
+TARGETPATH=obj
+
+INCLUDES=core;wddm;$(INCLUDES)
+
+# DRIVER_INITIALIZATION_DATA is version-gated; pin the interface the skeleton was written against.
+C_DEFINES=$(C_DEFINES) -DDXGKDDI_INTERFACE_VERSION=DXGKDDI_INTERFACE_VERSION_WDDM3_0
+
+SOURCES=..\..\..\deps\openboot\shared\agx\agx_power.c    \
+        ..\..\..\deps\openboot\shared\agx\agx_uat.c      \
+        core\agx_gpuva.c    \
+        ..\..\..\deps\openboot\shared\agx\agx_mm.c       \
+        ..\..\..\deps\openboot\shared\agx\agx_asc_mbox.c \
+        ..\..\..\deps\openboot\shared\agx\agx_rtkit.c    \
+        core\agx_attach.c   \
+        core\agx_attach_rctx.c \
+        ..\..\..\deps\openboot\shared\agx\agx_fwinit.c   \
+        ..\..\..\deps\openboot\shared\agx\agx_chan.c     \
+        ..\..\..\deps\openboot\shared\agx\agx_render.c   \
+        ..\..\..\deps\openboot\shared\agx\agx_render_replay.c \
+        ..\..\..\deps\openboot\shared\agx\agx_irq.c      \
+        ..\..\..\deps\openboot\shared\agx\agx_fwring.c   \
+        ..\..\..\deps\openboot\shared\agx\agx_restart.c  \
+        ..\..\..\deps\openboot\shared\agx\agx_gpu.c      \
+        core\agx_perfdata.c \
+        core\agx_smct.c \
+        core\agx_knob.c \
+        ..\..\..\deps\openboot\shared\agx\agx_gpu_job.c  \
+        ..\..\..\deps\openboot\shared\agx\agx_crash.c    \
+        core\agx_gpudiag.c  \
+        core\agx_gpudiag_job.c  \
+        ..\..\..\deps\openboot\shared\agx\agx_diag_fmt.c  \
+        core\agx_churn.c     \
+        ..\..\..\deps\openboot\shared\agx\agx_gpu_render.c \
+        core\agx_gpu_light.c \
+        ..\..\..\deps\openboot\shared\agx\agx_gpu_submit.c \
+        ..\..\..\deps\openboot\shared\agx\agx_submit_abi.c \
+        ..\..\..\deps\openboot\shared\agx\agx_submit.c   \
+        ..\..\..\deps\openboot\shared\agx\agx_handoff.c  \
+        core\agx_dsm.c      \
+        ..\..\..\deps\openboot\shared\agx\agx_probe.c    \
+        ..\..\..\deps\openboot\shared\agx\agx_bringup.c  \
+        wddm\agx_os_wdm.c   \
+        wddm\agx_wddm.c
+
+# display miniports link the display port driver import library, not WDF
+TARGETLIBS=$(DDK_LIB_PATH)\displib.lib

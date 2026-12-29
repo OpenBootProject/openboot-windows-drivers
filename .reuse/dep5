@@ -2,6 +2,34 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: OpenBoot Windows drivers
 Source: https://github.com/OpenBootProject/openboot-windows-drivers
 
+# Later stanzas override earlier ones. A tag inside a file governs that file.
+
 Files: *
 Copyright: 2026 Sasha Kot
 License: GPL-2.0-or-later
+
+# Third-party material without a tag of its own; see NOTICE.
+Files: drivers/gpu/agxumd/NOTICE tools/agx3c/native/NOTICE
+Copyright: 2015 Intel Corporation
+ 2019, 2025 Collabora Ltd.
+ 2021-2023 Alyssa Rosenzweig
+ 2023-2024 Valve Corporation
+ Microsoft Corporation
+License: MIT
+
+Files: tools/agx3c/tests/data/psuav/t_oit_cs_real.hlsl tools/agx3c/tests/data/relatch/sort_transpose_cs.dxil
+Copyright: Microsoft Corporation
+License: MIT
+
+Files: tools/agx3c/tests/data/relatch/oit.fxh tools/agx3c/tests/data/relatch/common.fxh tools/agx3c/tests/data/relatch/clear_oit_layers.csh tools/agx3c/tests/data/relatch/oit_clear_cs.dxil
+Copyright: Diligent Graphics LLC
+License: Apache-2.0
+Comment: From Tutorial29_OIT of DiligentSamples; oit_clear_cs.dxil is compiled from these files.
+
+Files: COPYING
+Copyright: 1989, 1991 Free Software Foundation, Inc.
+License: GPL-2.0-only
+
+Files: LICENSES/*
+Copyright: The SPDX License List contributors and the licence authors
+License: CC0-1.0
