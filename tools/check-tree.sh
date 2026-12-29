@@ -28,7 +28,7 @@ while read -r size name; do
     [ "$size" -le $limit ] || { echo "check-tree: $name has $size bytes; large data does not belong here"; bad=1; }
 done < <(files | tr '\n' '\0' | xargs -0 stat -c '%s %n')
 while read -r f; do
-    head -n 10 "$f" | grep -q 'SPDX-License-Identifier:' || { echo "check-tree: no SPDX tag: $f"; bad=1; }
+    head -n 10 "$f" | grep -q "SPDX-License-"Identifier: || { echo "check-tree: no SPDX tag: $f"; bad=1; }
 done < <(files | grep -E '\.(c|cpp|h|py|sh|ps1|inf)$')
 python3 - <<'PY' || bad=1
 import collections, glob, json, sys

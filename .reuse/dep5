@@ -26,10 +26,7 @@ Copyright: Diligent Graphics LLC
 License: Apache-2.0
 Comment: From Tutorial29_OIT of DiligentSamples; oit_clear_cs.dxil is compiled from these files.
 
-Files: COPYING
-Copyright: 1989, 1991 Free Software Foundation, Inc.
-License: GPL-2.0-only
-
-Files: LICENSES/*
-Copyright: The SPDX License List contributors and the licence authors
-License: CC0-1.0
+# The default probability tables come from libvpx through eiln/avd.
+Files: drivers/gpu/agxkmd/avd/gen/vp9_tables.py
+Copyright: 2010 The WebM Project authors
+License: BSD-3-Clause
