@@ -135,8 +135,8 @@ compiler allocated its values to (vertex: pinned; texture: the sample result is 
 
 ### 10.2 Precedent tiers (`frag/tier.py`)
 
-New top tier **"render hardware pass (own program)"**: the forms of the eight s1 own programs that passed pixel-exact on hardware (RESULTS s1, sets 355 .. 369, image fc3e4352): `tests/data/own_pass/*.fs.s` (the `.fs.s` of
-`./scratch/agxgen/s1`, what ran) -> `tests/data/render_own_pass_db.json` (27 forms; `python3 -m tools.agx3c.frag.tier build`). Order: render hardware pass (own program) > render capture (hardware replay) > render capture > compute tiers.
+New top tier **"render hardware pass (own program)"**: the forms of the seven s1 own programs that passed pixel-exact on hardware (RESULTS s1, sets 355 .. 369 without 357, image fc3e4352): `tests/data/own_pass/*.fs.s` (the `.fs.s` of
+`./scratch/agxgen/s1`, what ran) -> `tests/data/render_own_pass_db.json` (`python3 -m tools.agx3c.frag.tier build`). Order: render hardware pass (own program) > render capture (hardware replay) > render capture > compute tiers.
 The vertex programs get their own tier pair (`vertex capture (hardware replay)` / `vertex capture`, `tests/data/vertex_precedent_db.json` from the black-box dis of the 24 captured vertex programs of corpus 3, `frag/vcaptures.py`;
 2 of the 26 vs_code items do not follow the record layout). float10 (set 365) now classifies 41 of 41 instructions in the top tier.
 

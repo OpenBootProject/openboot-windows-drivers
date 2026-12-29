@@ -14,9 +14,9 @@ pytestmark = [needs_bb, needs_glslang]
 
 
 # ---------------------------------------------------------------- precedent tier: render hardware pass (own program)
-def test_own_pass_tier_covers_the_forms_of_the_eight_s1_programs():
+def test_own_pass_tier_covers_the_forms_of_the_seven_s1_programs():
     db = TIER.load_own_db()
-    assert db['programs'] == 8 and len(db['forms']) >= 20
+    assert db['programs'] == 7 and len(db['forms']) >= 20
     # the form of fmin (cc 3) as it ran inside set 365
     v = TIER.classify(10605, ['R6', '#0x0', '#0x3', 'R4', '#0x10', 'R5', '#0x10', 'R4', '#0x10', 'R5', '#0x10'], 6)
     assert v is not None
@@ -31,8 +31,8 @@ def test_own_pass_is_the_top_tier_and_names_the_set(frag_bin):
     assert all(r['capture'].startswith('set') for r in rows)
 
 
-def test_own_pass_db_sets_are_the_eight_hardware_passed_ones():
-    assert sorted(TIER.OWN_SETS.values()) == [355, 357, 359, 361, 363, 365, 367, 369]
+def test_own_pass_db_sets_are_the_seven_hardware_passed_ones():
+    assert sorted(TIER.OWN_SETS.values()) == [355, 359, 361, 363, 365, 367, 369]
 
 
 # ---------------------------------------------------------------- S2-1
